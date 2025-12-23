@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VIDHYAKAR S — Portfolio</title>
+
   <style>
     :root {
       --bg: #0a0f1f;
@@ -14,6 +15,10 @@
       --card-bg: rgba(255, 255, 255, 0.08);
       --hover-bg: rgba(56, 189, 248, 0.15);
       --border: rgba(255, 255, 255, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
@@ -35,6 +40,7 @@
       text-decoration: none;
       transition: 0.3s ease;
     }
+
     a:hover {
       color: #7dd3fc;
     }
@@ -51,7 +57,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 40px;
+      padding: 0 30px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.4);
       z-index: 1000;
     }
@@ -67,9 +73,7 @@
 
     nav {
       display: flex;
-      justify-content: center;
-      gap: 40px;
-      flex: 1;
+      gap: 35px;
     }
 
     nav a {
@@ -101,12 +105,12 @@
       background: none;
       border: none;
       color: var(--accent1);
-      font-size: 30px;
+      font-size: 32px;
       cursor: pointer;
     }
 
     main {
-      padding: 100px 20px 50px;
+      padding: 110px 20px 50px;
       max-width: 1100px;
       margin: auto;
       animation: fadeIn 1s ease;
@@ -117,7 +121,10 @@
       to {opacity: 1; transform: translateY(0);}
     }
 
-    section { margin-bottom: 80px; }
+    section {
+      margin-bottom: 80px;
+    }
+
     h2 {
       font-size: 28px;
       background: linear-gradient(90deg, var(--accent1), var(--accent2));
@@ -135,16 +142,19 @@
 
     .project {
       background: var(--card-bg);
-      border: 1px solid transparent;
       border-radius: 12px;
       overflow: hidden;
+      padding: 15px;
       transition: all 0.3s ease;
+      border: 1px solid transparent;
     }
 
     .project img {
       width: 100%;
       height: 200px;
       object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
     }
 
     .project:hover {
@@ -168,6 +178,7 @@
       border: 1px solid rgba(56,189,248,0.3);
     }
 
+    /* SKILLS */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -175,27 +186,61 @@
       margin-top: 20px;
     }
 
+    .skill-box {
+      background: var(--card-bg);
+      padding: 18px;
+      text-align: center;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      transition: 0.3s ease;
+      font-weight: 500;
+    }
+
     .skill-box:hover {
       transform: scale(1.05);
       background: var(--hover-bg);
       border-color: var(--accent1);
       color: var(--accent1);
-      box-shadow: 0 6px 15px rgba(0,0,0,0.5);
     }
 
-    form input:focus, form textarea:focus {
+    /* CONTACT FORM */
+    form {
+      max-width: 500px;
+      margin-top: 20px;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    form input:focus,
+    form textarea:focus {
       border-color: var(--accent1);
-      box-shadow: 0 0 10px var(--accent1);
+      box-shadow: 0 0 8px var(--accent1);
       outline: none;
     }
 
     form button {
       background: linear-gradient(90deg, var(--accent1), var(--accent2));
-      color: var(--bg);
+      color: #000;
       font-weight: bold;
       padding: 12px 25px;
       border-radius: 8px;
       cursor: pointer;
+      border: none;
+      transition: 0.3s ease;
+    }
+
+    form button:hover {
+      opacity: 0.85;
     }
 
     footer {
@@ -213,6 +258,7 @@
       color: var(--accent1);
     }
 
+    /* MOBILE */
     @media (max-width: 768px) {
       nav {
         position: absolute;
@@ -228,94 +274,111 @@
       }
 
       nav.active {
-        max-height: 300px;
+        max-height: 320px;
       }
 
-      .menu-toggle { display: block; }
+      .menu-toggle {
+        display: block;
+      }
     }
   </style>
 </head>
+
 <body>
 
-  <header>
-    <h1>VIDHYAKAR S</h1>
-    <nav id="mainNav">
-      <a href="#about" class="active">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-      <a href="https://github.com/vidhyakar06" target="_blank">GitHub</a>
-    </nav>
-    <button class="menu-toggle">☰</button>
-  </header>
-
-  <main>
-    <section id="about">
-      <h2>About Me</h2>
-      <p>Hi — I'm <strong>VIDHYAKAR S</strong>, MSc Software System graduate skilled in HTML, CSS, and Python. Passionate about building efficient and user-friendly applications.</p>
-    </section>
-
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="projects">
-        <article class="project">
-          <img src="/assets/safelens-thumb.jpg" alt="SafeLens AI">
-          <h3>SafeLens AI</h3>
-          <p>An AI-based violence detection system with real-time monitoring and alerts.</p>
-          <div class="badges">
-            <span class="badge">YOLOv8</span><span class="badge">Python</span><span class="badge">WebSocket</span>
-          </div>
-        </article>
-        <article class="project">
-          <img src="/assets/redblood-thumb.jpg" alt="Red Blood Circle">
-          <h3>Red Blood Circle</h3>
-          <p>Enhances detection accuracy by highlighting critical danger zones.</p>
-          <div class="badges"><span class="badge">Computer Vision</span><span class="badge">Python</span></div>
-        </article>
-        <article class="project">
-          <img src="/assets/fish-thumb.jpg" alt="Fish Detection">
-          <h3>Underwater Fish Detection</h3>
-          <p>Real-time detection and classification of underwater fish species.</p>
-          <div class="badges"><span class="badge">YOLOv8</span><span class="badge">Python</span><span class="badge">OpenCV</span></div>
-        </article>
-      </div>
-    </section>
-
-    <section id="skills">
-      <h2>Skills</h2>
-      <div class="skills-grid">
-        <div class="skill-box">HTML</div>
-        <div class="skill-box">CSS</div>
-        <div class="skill-box">Python</div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-      <p><strong>Email:</strong> <a href="mailto:vidhyakar.2006@gmail.com">vidhyakar.2006@gmail.com</a></p>
-      <form action="mailto:vidhyakar.2006@gmail.com" method="post" enctype="text/plain">
-        <input type="text" name="name" placeholder="Your name" required>
-        <input type="email" name="email" placeholder="Your email" required>
-        <textarea name="message" rows="4" placeholder="Brief message"></textarea>
-        <button type="submit">Send</button>
-      </form>
-    </section>
-  </main>
-
-  <footer>
-    © <strong>VIDHYAKAR S</strong> — 2025 · 
-    <a href="https://linkedin.com/in/vidhyakar-s-b13767343" target="_blank">LinkedIn</a>
+<header>
+  <h1>VIDHYAKAR S</h1>
+  <nav id="mainNav">
+    <a href="#about" class="active">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
     <a href="https://github.com/vidhyakar06" target="_blank">GitHub</a>
-  </footer>
+  </nav>
+  <button class="menu-toggle">☰</button>
+</header>
 
-  <script>
-    const menuToggle = document.querySelector('.menu-toggle');
-    const mainNav = document.getElementById('mainNav');
+<main>
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Hi — I'm <strong>VIDHYAKAR S</strong>, MSc Software System graduate skilled in HTML, CSS, and Python. Passionate about building efficient and user-friendly applications.</p>
+  </section>
 
-    menuToggle.addEventListener('click', () => {
-      mainNav.classList.toggle('active');
-      menuToggle.textContent = mainNav.classList.contains('active') ? '✕' : '☰';
-    });
-  </script>
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <article class="project">
+        <img src="/assets/safelens-thumb.jpg" alt="SafeLens AI">
+        <h3>SafeLens AI</h3>
+        <p>An AI-based violence detection system with real-time monitoring and alerts.</p>
+        <div class="badges">
+          <span class="badge">YOLOv8</span>
+          <span class="badge">Python</span>
+          <span class="badge">WebSocket</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <img src="/assets/redblood-thumb.jpg" alt="Red Blood Circle">
+        <h3>Red Blood Circle</h3>
+        <p>Enhances detection accuracy by highlighting critical danger zones.</p>
+        <div class="badges">
+          <span class="badge">Computer Vision</span>
+          <span class="badge">Python</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <img src="/assets/fish-thumb.jpg" alt="Fish Detection">
+        <h3>Underwater Fish Detection</h3>
+        <p>Real-time detection and classification of underwater fish species.</p>
+        <div class="badges">
+          <span class="badge">YOLOv8</span>
+          <span class="badge">Python</span>
+          <span class="badge">OpenCV</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-box">HTML</div>
+      <div class="skill-box">CSS</div>
+      <div class="skill-box">Python</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p><strong>Email:</strong> <a href="mailto:vidhyakar.2006@gmail.com">vidhyakar.2006@gmail.com</a></p>
+
+    <form action="mailto:vidhyakar.2006@gmail.com" method="post" enctype="text/plain">
+      <input type="text" name="name" placeholder="Your name" required>
+      <input type="email" name="email" placeholder="Your email" required>
+      <textarea name="message" rows="4" placeholder="Brief message"></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  © <strong>VIDHYAKAR S</strong> — 2025 ·
+  <a href="https://linkedin.com/in/vidhyakar-s-b13767343" target="_blank">LinkedIn</a>
+  <a href="https://github.com/vidhyakar06" target="_blank">GitHub</a>
+</footer>
+
+<script>
+  const menuToggle = document.querySelector('.menu-toggle');
+  const mainNav = document.getElementById('mainNav');
+
+  menuToggle.addEventListener('click', () => {
+    mainNav.classList.toggle('active');
+    menuToggle.textContent = mainNav.classList.contains('active') ? '✕' : '☰';
+  });
+</script>
+
 </body>
 </html>
+
